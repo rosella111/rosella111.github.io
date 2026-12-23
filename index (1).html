@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روزيلا | Rosella</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#fff5f8;--pink:#fbd5e2;--rose:#d94f7e;--deep:#b83565;--ink:#4a2a38;--mute:#8d6b79}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 14px/1.6 Poppins,Tajawal,sans-serif;color:var(--ink);background:var(--blush)}
+h1,h2,.logo{font-family:'Playfair Display',serif;line-height:1.2}
+[lang=ar]{font-family:Tajawal,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.wrap{max-width:1140px;margin:auto;padding:0 16px}
+.top{background:var(--pink);text-align:center;padding:6px;font-size:12px}
+header{position:sticky;top:0;z-index:5;background:#fffffff2;box-shadow:0 2px 14px #d94f7e1f}
+.bar{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:8px}
+.logo{font-size:28px;color:var(--deep)}
+.pill{background:var(--pink);border-radius:30px;padding:8px 16px;font-weight:600}
+nav,.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chip{white-space:nowrap;border-radius:30px;padding:6px 14px;background:#fff;border:1px solid var(--pink)}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.hero{margin-top:18px;border-radius:32px;padding:56px 20px;text-align:center;background:radial-gradient(circle at 12% 20%,#fff 0 70px,transparent 71px),radial-gradient(circle at 90% 85%,#fff9 0 110px,transparent 111px),linear-gradient(135deg,#ffe4ee,#f9c4d8 55%,#fbdde9)}
+h1{font-size:clamp(30px,5vw,50px)}
+.search{display:flex;max-width:520px;margin:22px auto 0;background:#fff;border-radius:40px;padding:5px;box-shadow:0 8px 24px #b8356526}
+.search input{flex:1;min-width:0;border:0;background:none;padding:0 16px}
+.btn{background:var(--rose);color:#fff;border-radius:30px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep)}
+h2{font-size:28px;text-align:center;margin:40px 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.cats{grid-template-columns:repeat(6,1fr)}
+.cat,.card{background:#fff;border-radius:22px;box-shadow:0 6px 20px #d94f7e1a}
+.cat{padding:12px;text-align:center}
+.cat b{display:block;font-size:12px}
+.art{display:block;width:100%;aspect-ratio:1;border-radius:18px;background:linear-gradient(160deg,#fff0f5,#fbd0df);fill:var(--rose);padding:18%}
+.cat .art{border-radius:50%;margin-bottom:8px}
+.card{padding:10px;position:relative;display:flex;flex-direction:column;gap:4px}
+.card h3{font-size:14px;font-weight:600}
+.card small{color:var(--mute)}
+.card .btn{margin-top:auto}
+.heart{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--rose);font-size:18px}
+.price{color:var(--deep);font-weight:600;font-size:16px}
+.promos{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:40px}
+.promo{border-radius:26px;padding:30px;background:linear-gradient(120deg,#f8bfd4,#ffe8f0)}
+.promo+.promo{background:linear-gradient(120deg,#fde4ec,#ecd3ee)}
+.promo h2{text-align:left;margin:0 0 4px;font-size:24px}
+.promo p{margin-bottom:14px}
+footer{background:var(--pink);margin-top:48px;padding:30px 16px;text-align:center}
+footer nav{justify-content:center;flex-wrap:wrap;margin:12px 0}
+#shade{position:fixed;inset:0;background:#4a2a3866;z-index:9}
+#drawer{position:fixed;top:0;bottom:0;right:0;width:min(370px,100%);background:var(--blush);z-index:10;padding:20px;display:flex;flex-direction:column;gap:12px;transform:translateX(100%);visibility:hidden;transition:.25s}
+#drawer.open{transform:none;visibility:visible}
+#items{flex:1;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px;margin-bottom:8px}
+.row .art{width:56px;border-radius:12px;padding:10px}
+.row div{flex:1}
+.row button{width:28px;height:28px;border-radius:50%;background:var(--pink)}
+.between{display:flex;justify-content:space-between;align-items:center}
+@media(max-width:800px){.cats{grid-template-columns:repeat(3,1fr)}.promos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.top{overflow:hidden;white-space:nowrap}.top p{display:inline-block;animation:move 14s linear infinite alternate}
+@keyframes move{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+.ad{margin-top:16px;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#ffe4ee,#f7b8d0);display:grid;position:relative}
+.slide{grid-area:1/1;display:flex;align-items:center;justify-content:space-around;gap:8px;padding:28px 18px 40px;opacity:0;visibility:hidden;transition:.7s}
+.slide.on{opacity:1;visibility:visible}
+.slide h1{color:var(--deep);font-family:Tajawal,sans-serif;font-size:clamp(28px,6vw,56px);margin:4px 0}
+.slide p{margin-bottom:14px}.slide svg{width:min(44%,300px);flex:none}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots button{width:10px;height:10px;border-radius:10px;background:#fff;padding:0;transition:.3s}.dots .on{width:28px;background:var(--deep)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;text-align:center}
+.steps div{background:#fff;border-radius:18px;padding:12px 6px;font-size:22px}.steps b{display:block;font-size:12px}
+.card{animation:rise .5s both;transition:translate .25s,box-shadow .25s}.card:hover{translate:0 -6px;box-shadow:0 14px 28px #d94f7e40}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.btn:active{scale:.96}
+img.art{padding:0;object-fit:cover}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+:root{--blush:#fbf8f4;--pink:#eadfd3;--rose:#8a6048;--deep:#5c3b2a;--ink:#2e211a;--mute:#7d6a5e}
+header{background:#fffdfaf5;box-shadow:0 2px 14px #5c3b2a14}
+.hero{position:relative;overflow:hidden;height:clamp(420px,70vw,600px);padding:0;border-radius:24px 24px 0 0;background:radial-gradient(ellipse at 60% 35%,#a58269,#5c4031 70%)}
+.word{position:absolute;top:12%;left:0;right:0;font:600 clamp(90px,27vw,300px)/1 'Playfair Display',serif;color:#f4e8dcdd}
+.hero>svg{position:absolute;bottom:0;left:50%;translate:-50%;height:88%;fill:#000}
+.hero>.ph,.welcome>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.copy{position:absolute;bottom:18px;right:18px;color:#fff;text-align:right;text-shadow:0 2px 8px #0009}
+.copy h1{font:700 clamp(20px,4vw,34px) Tajawal,sans-serif;margin-bottom:8px}
+.glass{display:grid;grid-template-columns:repeat(4,1fr);background:#4a3226;color:#fff;border-radius:0 0 24px 24px;padding:14px 6px;text-align:center}
+.glass b{display:block;font-size:11px}
+.search{border:1px solid var(--pink)}
+.eyebrow{text-align:center;margin-top:44px;letter-spacing:3px;font-size:11px;color:var(--mute)}
+.eyebrow+h2{margin-top:4px}
+.cats{grid-template-columns:repeat(3,1fr)}
+.cat{position:relative;overflow:hidden;padding:0;border-radius:16px;aspect-ratio:3/4}
+.cat .art{border-radius:0;margin:0;height:100%;aspect-ratio:auto;padding:16% 16% 40%;background:linear-gradient(#fff,#f1e7dc)}
+.cat>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat span{position:absolute;left:6px;right:6px;bottom:6px;background:#ffffffe8;border-radius:10px;padding:6px}
+.cat i{font-style:normal;color:var(--rose)}
+.art{background:linear-gradient(160deg,#fbf6f0,#e8dacb)}
+.card{border-radius:16px}
+.welcome{position:relative;overflow:hidden;margin-top:40px;border-radius:20px;padding:20px;text-align:center;color:#f7ecdf;background:linear-gradient(120deg,#8a6549,#3f2a1f)}
+.welcome svg{width:100%;max-height:150px}.welcome p,.welcome h2{position:relative;margin:4px 0;text-shadow:0 2px 8px #0009}
+.promo,.promo+.promo{background:linear-gradient(120deg,#e8dacb,#f8f1e9)}
+@media(min-width:800px){.cats{grid-template-columns:repeat(6,1fr)}}
+
+.logo span{font:700 18px Tajawal,sans-serif}
+.hero,.card,.cat{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
+.hero{transform-style:preserve-3d}
+.word{transform:translateZ(-60px) scale(1.06);text-shadow:1px 1px 0 #b89a85,2px 2px 0 #9a7a65,3px 3px 0 #7d5f4c,8px 12px 22px #0006}
+.hero>svg{transform:translateZ(50px);filter:drop-shadow(18px 10px 14px #0007);animation:float 5s ease-in-out infinite}
+.glass{backdrop-filter:blur(8px);box-shadow:0 18px 30px #4a322655}
+.card{animation:none}
+.card:hover,.cat:hover{box-shadow:0 22px 34px #5c3b2a45}
+.stage{text-align:center;overflow:hidden}.stage h2{margin-top:4px}
+.view{perspective:900px;height:250px;display:grid;place-items:center}
+.ring{position:relative;width:130px;height:180px;transform-style:preserve-3d;animation:spin 20s linear infinite}
+.view:hover .ring,.view:active .ring,.view:focus-within .ring{animation-play-state:paused}
+.face{position:absolute;inset:0;padding:8px;border-radius:18px;background:#fff;border:1px solid var(--pink);box-shadow:0 10px 24px #5c3b2a33;transform:rotateY(calc(var(--i)*60deg)) translateZ(150px);backface-visibility:hidden}
+.face b{display:block;font:700 13px Tajawal,sans-serif;margin-top:6px}
+@keyframes spin{from{transform:translateZ(-150px) rotateY(0)}to{transform:translateZ(-150px) rotateY(-360deg)}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none;transform:translateZ(-150px)}}
+.word{font-size:clamp(58px,17.5vw,200px);top:9%}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="i0" viewBox="0 0 64 64"><circle cx="32" cy="9" r="7"/><path d="M24 17h16l6 12 10 14-7 4-7-10 8 25H14l8-25-7 10-7-4 10-14z"/></symbol>
+<symbol id="i1" viewBox="0 0 64 64"><path d="M23 6l9 6 9-6 13 8-6 13-6-3 10 36H12l10-36-6 3-6-13z"/></symbol>
+<symbol id="i2" viewBox="0 0 64 64"><path d="M20 24v-6a12 12 0 0124 0v6h10l4 34H6l4-34zm5 0h14v-6a7 7 0 00-14 0z"/></symbol>
+<symbol id="i3" viewBox="0 0 64 64"><path d="M32 22a19 19 0 1019 19 19 19 0 00-19-19zm0 31a12 12 0 1112-12 12 12 0 01-12 12zM24 12l5-8h6l5 8-8 9z"/></symbol>
+<symbol id="i4" viewBox="0 0 64 64"><path d="M6 20c10 14 18 17 30 19l20 6q5 2 4 9H36L20 40l-6 18h-5l-3-18z"/></symbol>
+<symbol id="i5" viewBox="0 0 64 64"><path d="M22 30h20v30H22zM25 18h14v10H25zM27 16V8l10-5v13z"/></symbol>
+</svg>
+
+<div class="top"><p dir="rtl">✨ أناقة محتشمة تشبهك ✨ اختاري قطعتك ✨ انسخي الكود ✨ اشتري من شي إن ✨</p></div>
+<header>
+<div class="wrap bar"><a class="logo" href="#">Rosella <span lang="ar">روزيلا</span></a><div><button class="pill" id="wishBtn">♡ <span id="wishN">0</span></button> <button class="pill" id="bagBtn">Bag <span id="bagN">0</span></button></div></div>
+<nav class="wrap" id="nav" aria-label="Categories"></nav>
+</header>
+
+<main class="wrap">
+<section class="hero"><div class="word" aria-hidden="true">ROSELLA</div><svg viewBox="0 0 200 360" aria-hidden="true"><ellipse cx="100" cy="350" rx="80" ry="8" opacity=".25"/><circle cx="100" cy="42" r="32" fill="#e9d8c6"/><ellipse cx="100" cy="46" rx="17" ry="21" fill="#c99a7c"/><path fill="#3b251c" d="M80 72q20 12 40 0l26 18 22 120-20 6-22-90 22 214q-48 12-96 0L74 126l-22 90-20-6 22-120z"/><path d="M100 80v266" stroke="#d8b99a" stroke-width="3"/><path fill="#d8b99a" d="M152 214h32l6 40h-44z"/><path d="M158 214q10-30 20 0" fill="none" stroke="#d8b99a" stroke-width="3"/></svg><img class="ph" src="hero.jpg" alt="" onerror="this.remove()"><div class="copy" dir="rtl"><h1>أناقتك بتتكلم عنك</h1><button class="btn" data-cat="-1">تسوقي الآن</button></div></section>
+<div class="glass" dir="rtl"><div>👗<b>قطع محتشمة</b></div><div>✨<b>إطلالات مختارة</b></div><div>🔎<b>ابحثي بالكود</b></div><div>🛍️<b>الشراء من شي إن</b></div></div>
+<form class="search" id="search"><input id="q" type="search" placeholder="اكتبي الكود أو اسم القطعة" aria-label="Search products"><button class="btn">Search</button></form>
+
+<section class="stage" dir="rtl" aria-label="أقسام روزيلا"><p class="eyebrow">— روزيلا ثلاثية الأبعاد —</p><h2>لفّي واختاري</h2><div class="view"><div class="ring" id="ring"></div></div></section>
+<p class="eyebrow">— SHOP BY CATEGORY —</p>
+<h2>Find Your Perfect Style</h2>
+<div class="grid cats" id="cats"></div>
+
+<div class="welcome"><img class="ph" src="banner.jpg" alt="" onerror="this.remove()"><svg viewBox="0 0 380 130" aria-hidden="true"><path d="M10 20h360" stroke="#d8b074" stroke-width="4"/><path d="M40 20v10l-14 14h28l-14-14" fill="none" stroke="#d8b074" stroke-width="2"/><path fill="#e9dccb" d="M28 44h24l8 70h-40z"/><path d="M86 20v10l-14 14h28l-14-14" fill="none" stroke="#d8b074" stroke-width="2"/><path fill="#c9a98a" d="M74 44h24l8 70h-40z"/><path d="M132 20v10l-14 14h28l-14-14" fill="none" stroke="#d8b074" stroke-width="2"/><path fill="#8b6650" d="M120 44h24l8 70h-40z"/><path d="M178 20v10l-14 14h28l-14-14" fill="none" stroke="#d8b074" stroke-width="2"/><path fill="#f4ece2" d="M166 44h24l8 70h-40z"/><path d="M224 20v10l-14 14h28l-14-14" fill="none" stroke="#d8b074" stroke-width="2"/><path fill="#a8846a" d="M212 44h24l8 70h-40z"/><path d="M270 20v10l-14 14h28l-14-14" fill="none" stroke="#d8b074" stroke-width="2"/><path fill="#5c4033" d="M258 44h24l8 70h-40z"/><path d="M316 20v10l-14 14h28l-14-14" fill="none" stroke="#d8b074" stroke-width="2"/><path fill="#d8c3a8" d="M304 44h24l8 70h-40z"/><path d="M362 20v10l-14 14h28l-14-14" fill="none" stroke="#d8b074" stroke-width="2"/><path fill="#b79273" d="M350 44h24l8 70h-40z"/></svg><p>— WELCOME TO —</p><h2>More Than Fashion</h2></div>
+<h2 id="shop">Trending Finds</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="products"></div>
+
+<div class="promos">
+<div class="promo"><h2>The abaya edit</h2><p>Flowing layers for every day. <span lang="ar" dir="rtl">العبايات</span></p><button class="btn" data-cat="0">Shop abayas</button></div>
+<div class="promo"><h2>Glow corner</h2><p>Little beauty treats. <span lang="ar" dir="rtl">منتجات التجميل</span></p><button class="btn" data-cat="5">Shop beauty</button></div>
+</div>
+</main>
+
+<footer><div class="logo">Rosella <span lang="ar">روزيلا</span></div><nav id="foot"></nav><small>© 2026 Rosella. Purchases are completed on SHEIN. Not affiliated with SHEIN.</small></footer>
+
+<div id="shade" hidden></div>
+<aside id="drawer" aria-label="Shopping bag">
+<div class="between"><h2 style="margin:0">Your bag</h2><button id="close" aria-label="Close bag">✕</button></div>
+<div id="items"></div>
+<div class="between"><b>Total · <span lang="ar">المجموع</span></b><b class="price" id="total"></b></div>
+<p>Each item is bought on SHEIN. Final price is shown there.<br><span lang="ar" dir="rtl">الشراء والدفع من موقع شي إن.</span></p>
+</aside>
+
+<script>
+const C=[['Abayas','العبايات'],['Modest Outfits','الملابس المحتشمة'],['Bags','الشنط'],['Accessories','الإكسسوارات'],['Shoes','الأحذية'],['Beauty','منتجات التجميل']];
+// [name, category, price, sample rating]
+const P=[['Rose Mist Abaya',0,39,4.8],['Pearl Trim Abaya',0,45,4.7],['Blush Maxi Set',1,34,4.6],['Tiered Modest Dress',1,29,4.8],['Quilted Mini Bag',2,22,4.7],['Everyday Tote',2,26,4.5],['Pearl Jewelry Set',3,12,4.9],['Satin Hijab Scarf',3,9,4.8],['Bow Ballet Flats',4,24,4.6],['Soft Block Heels',4,31,4.4],['Petal Lip Tint',5,8,4.8],['Rose Glow Cream',5,14,4.7],
+// new: [name, category, price or null, rating or null, SHEIN link or '', code, photo file (optional)]
+['White Lace Hoodie · هودي دانتيل',1,null,null,'','352922L'],
+['Black Wide Jeans · بنطلون واسع',1,null,null,'','3DA6L33']];
+// Paste a product's SHEIN link as a 5th value in P; otherwise a SHEIN search opens
+const shein=p=>p[4]||'https://www.shein.com/pdsearch/'+encodeURIComponent(p[5]||p[0])+'/';
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+let bag=load('bag',{}),wish=load('wish',[]),cat=-1,query='',onlyWish=false;
+const money=v=>v?'$'+v:'السعر في شي إن';
+const art=i=>`<svg class="art" aria-hidden="true"><use href="#i${i}"/></svg>`;
+const ar=t=>`<span lang="ar" dir="rtl">${t}</span>`;
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').trim();
+
+function render(){
+ const chips=[['All','الكل'],...C].map((c,i)=>`<button class="chip ${cat==i-1&&!onlyWish?'on':''}" data-cat="${i-1}">${c[0]} ${ar(c[1])}</button>`).join('');
+ $('#nav').innerHTML=$('#filters').innerHTML=$('#foot').innerHTML=chips;
+ const list=P.map((p,i)=>[i,...p]).filter(([i,n,c])=>(cat<0||c==cat)&&(!onlyWish||wish.includes(i))&&norm([n,...C[c],P[i][5]||''].join(' ')).includes(norm(query)));
+ $('#products').innerHTML=list.map(([i,n,c,price])=>`<article class="card">${P[i][6]?`<img class="art" src="${P[i][6]}" alt="${n}">`:art(c)}<button class="heart" data-wish="${i}" aria-label="Wishlist ${n}" aria-pressed="${wish.includes(i)}">${wish.includes(i)?'♥':'♡'}</button><h3>${n}</h3><small>${C[c][0]} ${ar(C[c][1])}</small>${P[i][5]?`<small>الكود: <b>${P[i][5]}</b></small>`:''}<span class="price">${money(price)}</span><a class="price" href="${shein(P[i])}" target="_blank" rel="noopener">اشتري من شي إن ↗</a><button class="btn" data-add="${i}">Add to bag</button></article>`).join('')||'<p>Nothing here yet. Try another search or choose All.</p>';
+ let n=0,t=0;
+ $('#items').innerHTML=Object.entries(bag).map(([i,q])=>{const p=P[i];n+=q;t+=q*(p[2]||0);return `<div class="row">${art(p[1])}<div><b>${p[0]}</b><br>${money(p[2])}<br><a class="price" href="${shein(p)}" target="_blank" rel="noopener">Buy on SHEIN · اشتري من شي إن</a></div><button data-q="${i}" data-d="-1" aria-label="Remove one">−</button>${q}<button data-q="${i}" data-d="1" aria-label="Add one">+</button></div>`}).join('')||'<p>Your bag is empty. Add something pretty.</p>';
+ $('#bagN').textContent=n;$('#total').textContent='$'+t;$('#wishN').textContent=wish.length;
+ try{localStorage.setItem('bag',JSON.stringify(bag));localStorage.setItem('wish',JSON.stringify(wish))}catch{}
+}
+const drawer=o=>{$('#drawer').classList.toggle('open',o);$('#shade').hidden=!o;(o?$('#close'):$('#bagBtn')).focus({preventScroll:true})};
+const toShop=()=>$('#shop').scrollIntoView();
+
+$('#cats').innerHTML=C.map((c,i)=>`<button class="cat" data-cat="${i}">${art(i)}<img class="ph" src="cat${i+1}.jpg" alt="" onerror="this.remove()"><span><b>${c[0]}</b><b lang="ar" dir="rtl">${c[1]}</b><i>→</i></span></button>`).join('');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(e.target.id=='shade')return drawer(false);
+ if(!b)return;
+ const d=b.dataset;
+ if(d.cat){cat=+d.cat;onlyWish=false;query=$('#q').value='';render();if(!b.closest('#filters'))toShop()}
+ else if(d.add){bag[d.add]=(bag[d.add]||0)+1;render();drawer(true)}
+ else if(d.wish){const i=+d.wish;wish=wish.includes(i)?wish.filter(x=>x!=i):[...wish,i];render()}
+ else if(d.q){bag[d.q]+=+d.d;if(bag[d.q]<1)delete bag[d.q];render()}
+ else if(b.id=='bagBtn')drawer(true);
+ else if(b.id=='close')drawer(false);
+ else if(b.id=='wishBtn'){onlyWish=!onlyWish;cat=-1;render();toShop()}
+});
+$('#q').addEventListener('input',e=>{query=e.target.value;cat=-1;onlyWish=false;render()});
+$('#search').addEventListener('submit',e=>{e.preventDefault();toShop()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#drawer').classList.contains('open'))drawer(false)});
+render();
+// link ending in #CODE opens that item
+function fromLink(){const h=decodeURIComponent(location.hash.slice(1));if(!h||!P.some(p=>p[5]==h))return;query=$('#q').value=h;cat=-1;onlyWish=false;render();toShop()}
+$('#ring').innerHTML=C.map((c,i)=>`<button class="face" style="--i:${i}" data-cat="${i}">${art(i)}<b>${c[1]}</b></button>`).join('');
+// 3D tilt: finger or mouse
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const tilt=(e)=>{const t=e.target.closest('.hero,.card,.cat');if(!t)return;const b=t.getBoundingClientRect();t.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*14+'deg');t.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*10+'deg')};
+ const reset=e=>{const t=e.target.closest('.hero,.card,.cat');if(t&&!t.contains(e.relatedTarget)){t.style.removeProperty('--rx');t.style.removeProperty('--ry')}};
+ document.addEventListener('pointermove',tilt);document.addEventListener('pointerout',reset);
+}
+addEventListener('hashchange',fromLink);fromLink();
+</script>
+</body>
+</html>

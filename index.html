@@ -185,6 +185,7 @@ nav,.filters{scrollbar-width:none}nav::-webkit-scrollbar,.filters::-webkit-scrol
 #view[open]{display:flex;flex-direction:column;gap:8px}
 #viewArt{flex:1;min-height:0}#viewArt .art{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:#fff;padding:0;border-radius:0}
 #products .art{cursor:pointer}#viewBuy[hidden]{display:none}#viewBuy{display:inline-block}
+#view{inset:0 0 auto 0;height:62%;height:62dvh;border-radius:0 0 26px 26px;box-shadow:0 14px 34px #0005}#view::backdrop{background:#2e211a80}
 </style>
 </head>
 <body>
@@ -226,7 +227,7 @@ nav,.filters{scrollbar-width:none}nav::-webkit-scrollbar,.filters::-webkit-scrol
 </div>
 </main>
 
-<dialog id="view" dir="rtl"><div id="viewArt"></div><h3 id="viewName"></h3><p class="price" id="viewPrice"></p><div><a class="btn" id="viewBuy" target="_blank" rel="noopener">اشتري من شي إن ↗</a> <button class="btn" id="viewClose">إغلاق</button></div></dialog>
+<dialog id="view" dir="rtl"><div id="viewArt"></div><h3 id="viewName"></h3><p class="price" id="viewPrice"></p><div><a class="btn" id="viewBuy" target="_blank" rel="noopener">اشتري من شي إن ↗</a></div></dialog>
 <footer><div class="logo">Rosella</div><nav id="foot"></nav><small>© 2026 Rosella. Purchases are completed on SHEIN. Not affiliated with SHEIN.</small></footer>
 
 <div id="shade" hidden></div>
@@ -305,7 +306,7 @@ $('#copyCode').onclick=async e=>{const b=e.currentTarget;try{await navigator.cli
 // tap a product picture to open it full screen
 $('#products').addEventListener('click',e=>{const a=e.target.closest('.card .art');if(!a)return;const c=a.closest('.card'),p=P[+c.querySelector('[data-wish]').dataset.wish];
 $('#viewArt').innerHTML=a.outerHTML;$('#viewName').textContent=p[0];$('#viewPrice').textContent=money(p[2]);$('#viewBuy').hidden=!p[4];if(p[4])$('#viewBuy').href=p[4];$('#view').showModal()});
-$('#viewClose').onclick=()=>$('#view').close();
+$('#view').onclick=()=>$('#view').close();
 addEventListener('hashchange',fromLink);fromLink();
 </script>
 </body>

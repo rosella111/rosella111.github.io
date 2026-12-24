@@ -179,6 +179,7 @@ nav,.filters{scrollbar-width:none}nav::-webkit-scrollbar,.filters::-webkit-scrol
 .row.big{flex-wrap:wrap}.row.big .shot{width:100%;height:46vh;object-fit:contain;border-radius:12px}
 #ring img.art{padding:0;width:100%;height:130px;aspect-ratio:auto;object-fit:cover}
 .stage{margin-top:24px;margin-bottom:-18px}
+.picks{margin-top:18px;text-align:center;background:#fff;border:1px dashed var(--rose);border-radius:18px;padding:16px}.picks p{margin:2px 0 10px}.picks .btn{display:inline-block;margin:3px;user-select:all}
 </style>
 </head>
 <body>
@@ -203,6 +204,7 @@ nav,.filters{scrollbar-width:none}nav::-webkit-scrollbar,.filters::-webkit-scrol
 <div class="glass" dir="rtl"><div>👗<b>قطع محتشمة</b></div><div>✨<b>إطلالات مختارة</b></div><div>🔎<b>ابحثي بالكود</b></div><div>🛍️<b>الشراء من شي إن</b></div></div>
 <form class="search" id="search"><input id="q" type="search" placeholder="اكتبي الكود أو اسم القطعة" aria-label="Search products"><button class="btn">Search</button></form>
 
+<div class="picks" dir="rtl"><b>تسوقي اختياراتي من شي إن</b><p>انسخي الكود وابحثي بيه في شي إن</p><button class="btn" id="copyCode">نسخ الكود 6J8S64Z</button> <a class="btn" href="https://www.shein.com/" target="_blank" rel="noopener">افتحي شي إن ↗</a></div>
 <section class="stage" dir="rtl" aria-label="أقسام روزيلا"><h2>لفّي واختاري</h2><div class="view"><div class="ring" id="ring"></div></div></section>
 <p class="eyebrow">— SHOP BY CATEGORY —</p>
 <h2>Find Your Perfect Style</h2>
@@ -293,6 +295,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 }
 $('#start').onclick=()=>{$('#intro').classList.add('gone');document.getAnimations().forEach(a=>{if(['wordin','modelin'].includes(a.animationName)){a.currentTime=0;a.play()}})};
 if(location.hash)$('#intro').classList.add('gone');
+$('#copyCode').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('6J8S64Z');b.textContent='تم النسخ ✓'}catch{b.textContent='الكود: 6J8S64Z'}};
 addEventListener('hashchange',fromLink);fromLink();
 </script>
 </body>

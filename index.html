@@ -196,7 +196,7 @@ nav,.filters{scrollbar-width:none}nav::-webkit-scrollbar,.filters::-webkit-scrol
 
 <div class="top"><p dir="rtl">✨ أناقة محتشمة تشبهك ✨ اختاري قطعتك ✨ انسخي الكود ✨ اشتري من شي إن ✨</p></div>
 <header>
-<div class="wrap bar"><a class="logo" href="#">Rosella</a><div><button class="pill" id="wishBtn">♡ <span id="wishN">0</span></button> <button class="pill" id="bagBtn">Bag <span id="bagN">0</span></button></div></div>
+<div class="wrap bar"><a class="logo" href="#">Rosella</a><div><button class="pill" id="wishBtn">♡ <span id="wishN">0</span></button> <button class="pill" id="bagBtn" style="display:none">Bag <span id="bagN">0</span></button></div></div>
 <nav class="wrap" id="nav" aria-label="Categories"></nav>
 </header>
 
@@ -247,7 +247,7 @@ const shein=p=>p[4]||'https://www.shein.com/pdsearch/'+encodeURIComponent(p[5]||
 const $=s=>document.querySelector(s);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
 let bag=load('bag2',{}),wish=load('wish2',[]),cat=-1,query='',onlyWish=false;
-const money=v=>v?v+' ر.س':'السعر في شي إن';
+const money=v=>v?v+' ﷼':'السعر في شي إن';
 const art=i=>`<svg class="art" aria-hidden="true"><use href="#i${i}"/></svg>`;
 const ar=t=>`<span lang="ar" dir="rtl">${t}</span>`;
 const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').trim();
@@ -256,7 +256,7 @@ function render(){
  const chips=[['All','الكل'],...C].map((c,i)=>`<button class="chip ${cat==i-1&&!onlyWish?'on':''}" data-cat="${i-1}">${c[0]} ${ar(c[1])}</button>`).join('');
  $('#nav').innerHTML=$('#filters').innerHTML=$('#foot').innerHTML=chips;
  const list=P.map((p,i)=>[i,...p]).filter(([i,n,c])=>(cat<0||c==cat)&&(!onlyWish||wish.includes(i))&&norm([n,...C[c],P[i][5]||''].join(' ')).includes(norm(query)));
- $('#products').innerHTML=list.sort((x,y)=>!!P[y[0]][4]-!!P[x[0]][4]).map(([i,n,c,price])=>`<article class="card">${P[i][6]?`<img class="art" src="${P[i][6]}" alt="${n}">`:art(c)}<button class="heart" data-wish="${i}" aria-label="Wishlist ${n}" aria-pressed="${wish.includes(i)}">${wish.includes(i)?'♥':'♡'}</button><h3>${n}</h3><small>${C[c][0]} ${ar(C[c][1])}</small>${P[i][5]?`<small>الكود: <b>${P[i][5]}</b></small>`:''}<span class="price">${money(price)}</span>${P[i][4]?`<a class="btn buy" href="${P[i][4]}" target="_blank" rel="noopener">اشتري من شي إن ↗</a>`:'<span class="btn buy soon">قريباً</span>'}</article>`).join('')||'<p>Nothing here yet. Try another search or choose All.</p>';
+ $('#products').innerHTML=list.sort((x,y)=>!!P[y[0]][4]-!!P[x[0]][4]).map(([i,n,c,price])=>`<article class="card">${P[i][6]?`<img class="art" src="${P[i][6]}" alt="${n}">`:art(c)}<button class="heart" data-wish="${i}" aria-label="Wishlist ${n}" aria-pressed="${wish.includes(i)}">${wish.includes(i)?'♥':'♡'}</button><h3>${n}</h3><small>${C[c][0]} ${ar(C[c][1])}</small>${P[i][5]?`<small>الكود: <b>${P[i][5]}</b></small>`:''}<span class="price">${money(price)}</span>${P[i][4]?`<a class="btn buy" href="${P[i][4]}" target="_blank" rel="noopener">اشتري من شي إن ↗</a>`:P[i][5]?`<a class="btn buy" href="${shein(P[i])}" target="_blank" rel="noopener">افتحي في شي إن ↗</a>`:'<span class="btn buy soon">قريباً</span>'}</article>`).join('')||'<p>Nothing here yet. Try another search or choose All.</p>';
  let n=0,t=0;
  $('#items').innerHTML=Object.entries(bag).map(([i,q])=>{const p=P[i];n+=q;t+=q*(p[2]||0);return `<div class="row${p[6]?' big':''}">${p[6]?`<img class="shot" src="${p[6]}" alt="${p[0]}">`:art(p[1])}<div><b>${p[0]}</b><br>${money(p[2])}<br><a class="price" href="${shein(p)}" target="_blank" rel="noopener">Buy on SHEIN · اشتري من شي إن</a></div><button data-q="${i}" data-d="-1" aria-label="Remove one">−</button>${q}<button data-q="${i}" data-d="1" aria-label="Add one">+</button></div>`}).join('')||'<p>Your bag is empty. Add something pretty.</p>';
  $('#bagN').textContent=n;$('#total').textContent=t?money(+t.toFixed(2)):'—';$('#wishN').textContent=wish.length;
